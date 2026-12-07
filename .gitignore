@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# Editor temp files
+*.swp
+*~
+
+# Tool caches
+.ruff_cache/
+.claude/

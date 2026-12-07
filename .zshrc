@@ -5,6 +5,10 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
+export GPG_TTY=$(tty)
+export SSH_AUTH_SOCK=$(gpgconf --list-dirs agent-ssh-socket)
+gpgconf --launch gpg-agent
+
 export HISTFILE=~/.zsh_history
 export HISTSIZE=1000000
 export SAVEHIST=1000000
@@ -30,7 +34,7 @@ source ~/.zsh_plugins/powerlevel10k/powerlevel10k.zsh-theme
 source ~/.zsh_plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 
 # fzf-tab
-autoload -U compinit; compinit
+autoload -U compinit; compinit -C
 source ~/.zsh_plugins/fzf-tab/fzf-tab.plugin.zsh
 
 # fzf-tab-source
@@ -84,7 +88,7 @@ bindkey "^A" beginning-of-line
 bindkey "^E" end-of-line
 
 eval "$(direnv hook zsh)"
-eval "$(gh copilot alias -- zsh)"
+# eval "$(copilot -i zsh)"
 
 [ -f ~/.zshrc_plum ] && source ~/.zshrc_plum
 [ -f ~/.zshrc_private ] && source ~/.zshrc_private
@@ -97,9 +101,14 @@ export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 source <(fzf --zsh)
 # The following lines have been added by Docker Desktop to enable Docker CLI completions.
 fpath=(/Users/k.bairaktaris/.docker/completions $fpath)
-autoload -Uz compinit
-compinit
+# autoload -Uz compinit  # duplicate — already called above
+# compinit
 # End of Docker CLI completions
 
 # opencode
 export PATH=/Users/k.bairaktaris/.opencode/bin:$PATH
+
+# ohk
+eval "$(ohk --setup-zsh)"
+
+fpath+=~/.zfunc; autoload -Uz compinit; compinit

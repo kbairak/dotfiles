@@ -15,6 +15,16 @@ return {
   {
     "stevearc/conform.nvim",
     opts = {
+      formatters = {
+        ["markdownlint-cli2"] = {
+          args = {
+            "--config",
+            vim.fn.expand("~/.markdownlint-cli2.yaml"),
+            "--fix",
+            "$FILENAME",
+          },
+        },
+      },
       formatters_by_ft = {
         python = { "ruff_format", "ruff_fix" },
         json = { "jq" },
@@ -23,8 +33,23 @@ return {
         typescript = { "prettierd" },
         typescriptreact = { "prettierd" },
         go = { "gofumpt", "gci" },
-        markdown = { "prettierd" },
+        markdown = { "markdownlint-cli2", "prettierd" },
+        ["markdown.mdx"] = { "markdownlint-cli2", "prettierd" },
         -- sql = { "sqruff fix" },
+      },
+    },
+  },
+  {
+    "mfussenegger/nvim-lint",
+    opts = {
+      linters = {
+        ["markdownlint-cli2"] = {
+          args = {
+            "--config",
+            vim.fn.expand("~/.markdownlint-cli2.yaml"),
+            "-",
+          },
+        },
       },
     },
   },

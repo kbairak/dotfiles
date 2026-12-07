@@ -107,6 +107,12 @@ vim.keymap.set({ "n", "i", "v", "t" }, "<C-/>", toggle_rightmost_terminal, { sil
 vim.keymap.set("t", "<C-\\>", "<C-\\><C-n>", { silent = true })
 vim.keymap.set({ "t", "i" }, "<C-h>", "<C-\\><C-n><C-w>h", { silent = true })
 
+vim.keymap.set("n", "<Leader>T", function()
+  require("fzf-lua").buffers({
+    fzf_opts = { ["--query"] = "term://" },
+  })
+end, { desc = "Terminal Buffers" })
+
 -- Navigate to next/previous file in directory
 local function get_files_in_dir(dir)
   local files = {}

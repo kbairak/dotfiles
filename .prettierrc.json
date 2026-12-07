@@ -1,0 +1,14 @@
+{
+  "overrides": [
+    {
+      "files": [
+        "*.md",
+        "*.mdx"
+      ],
+      "options": {
+        "printWidth": 99,
+        "proseWrap": "always"
+      }
+    }
+  ]
+}
