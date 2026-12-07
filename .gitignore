@@ -8,3 +8,11 @@
 # Tool caches
 .ruff_cache/
 .claude/
+
+# opencode local-only state and secrets (never commit)
+.config/opencode/service.json
+.config/opencode/.caveman-active
+.config/opencode/node_modules/
+.config/opencode/package.json
+.config/opencode/package-lock.json
+.config/opencode/bun.lock
