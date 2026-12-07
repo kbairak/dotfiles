@@ -1,0 +1,157 @@
+<!--
+  Slide types for index.html. Copy what you need into the <div id="deck">.
+  Every <section class="slide"> is one slide. data-title sets its name in the `g` slide picker
+  (default: the slide's first heading).
+
+  Step mechanisms (pick one per slide):
+    data-flow            animated interaction diagram + tables, driven by js/deck-data.js
+    data-seq-anim        one counter: [data-show=K] appears at step K, [data-hide=K] disappears at K,
+                         .cell-val[data-step=K] (data-orig → data-next) and
+                         tr[data-role=new-row][data-step=K] change at K
+    data-steps="N"       the slide gets classes reached-K / at-K; style them in a <style> block
+
+  Tables on ordinary slides: paste the doc's markdown table (plain or diff) into
+  <pre class="md-table"> … </pre>; it is rendered and highlighted like the flow tables.
+-->
+
+<!-- ── Title ─────────────────────────────────────────────── -->
+<section class="slide slide-title">
+  <div class="eyebrow">How it works</div>
+  <h1>Cash ISA deposit</h1>
+  <p class="sub">From the primary pocket, for an EMI user, with the ISA allowance check.</p>
+</section>
+
+<!-- ── Section header (before a group of slides) ─────────── -->
+<section class="slide slide-section">
+  <div class="label">The flow</div>
+  <h2>From tap<br><span style="color:var(--accent);">to Citi</span></h2>
+</section>
+
+<!-- ── Cards: "what this covers", key ideas, conclusions ─── -->
+<section class="slide slide-content">
+  <div class="slide-inner" style="max-width:1180px;">
+    <h2 class="slide-heading">What this covers</h2>
+    <p class="lead">The <strong>happy path</strong> of a one-off deposit…</p>
+    <div class="card-grid">
+      <div class="card"><div class="card-title">Scope</div><ul><li>…</li></ul></div>
+      <div class="card"><div class="card-title">Running example</div><p>…</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Services / players (box colours match the diagram) ── -->
+<!-- kinds: client, cron, svc, store, ledger, ext -->
+<section class="slide slide-content">
+  <div class="slide-inner" style="max-width:1180px;">
+    <h2 class="slide-heading">The players</h2>
+    <div class="pl-groups">
+      <div class="pl-group">
+        <div class="pl-group-label">Ours</div>
+        <div class="pl-card"><span class="node-chip k-svc">mmu</span><p>…</p></div>
+        <div class="pl-card"><span class="node-chip k-cron">deposit-transfer-cron</span><p>…</p></div>
+      </div>
+      <div class="pl-group">
+        <div class="pl-group-label">External</div>
+        <div class="pl-card"><span class="node-chip k-ext">jpmorgan</span><p>…</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Steps overview ────────────────────────────────────── -->
+<section class="slide slide-content">
+  <div class="slide-inner" style="max-width:1240px;">
+    <h2 class="slide-heading">The steps</h2>
+    <ol class="agenda">
+      <li><b>1</b><span>The user confirms…</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ── Animated flow (one or several slides; split around explainers) ───
+     data-from = first step shown. 0 = the start state (steps[0]).
+     A slide with data-from > 0 opens on that step as a recap (DECK_FLOW.resume[from] or an
+     automatic "Where we are"), so the previous flow slide should end on the same step. -->
+<section class="slide canvas-slide" data-flow data-from="0" data-to="5" data-title="The flow, part 1 (steps 1–5)"></section>
+<!-- …explainer slides… -->
+<section class="slide canvas-slide" data-flow data-from="5" data-title="The flow, part 2 (steps 6–13)"></section>
+
+<!-- ── Stories: one diagram per story ──
+     data-story="S-T" = first and last step of the story. The slide only draws arrows added from
+     step S on, laid out from step T. Precede each story with a section slide. -->
+<section class="slide slide-section" data-title="Story 2: Closing the account">
+  <div class="label">Story 2 of 2</div>
+  <h2>Closing the account<br><span style="color:var(--accent);">freeze, pay out, close</span></h2>
+</section>
+<section class="slide canvas-slide" data-flow data-story="14-18" data-from="13" data-to="18" data-title="Closing the account (steps 14–18)"></section>
+
+<!-- ── Explainer with a table that evolves (data-seq-anim) ─
+     Use when a concept spans several steps or needs numbers to be understood. -->
+<section class="slide slide-content" data-seq-anim data-title="Explainer: projected vs settled allowance">
+  <div class="slide-inner" style="max-width:1180px;">
+    <h2 class="slide-heading">Two allowance numbers</h2>
+    <div class="card-grid">
+      <div>
+        <pre class="md-table" data-hide="1">
+`tax_wrappers` service, `tax_wrappers_allowance` table:
+| id        | allowance_settled | allowance_projected |
+|-----------|-------------------|---------------------|
+| allow-gen | 15000.00          | 15000.00            |
+        </pre>
+        <pre class="md-table" data-show="1" data-hide="2">
+ `tax_wrappers` service, `tax_wrappers_allowance` table:
+ | id        | allowance_settled | allowance_projected |
+ |-----------|-------------------|---------------------|
+-| allow-gen | 15000.00          | 15000.00            |
++| allow-gen | 15000.00          | 14000.00            |
+        </pre>
+      </div>
+      <div>
+        <div class="card" data-show="1"><div class="card-title">Step 5: deposit created</div><p>…</p></div>
+        <div class="card" data-show="2"><div class="card-title">Step 13: deposit completed</div><p>…</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Explainer: timeline (what happens when, across steps) ─
+     Good for "where is the money / state at each moment". One entry per data-show step.
+     ts-pill holds a time when the doc gives one; otherwise a step label (S11). -->
+<section class="slide slide-content" data-seq-anim data-title="Explainer: where is the money?">
+  <div class="slide-inner" style="max-width:1100px;">
+    <h2 class="slide-heading">Where is the £1,000?</h2>
+    <p class="lead">…one sentence that frames the timeline…</p>
+    <div class="timeline">
+      <div class="timeline-entry" data-show="1"><div class="ts-pill">10:00</div><div class="te-body">
+        <div class="te-event">Step 4: <code>ledger</code> reserves £1,000<span class="te-who">mme</span></div>
+        <div class="te-changes"><span class="tc">available balance <span class="tc-arrow">−£1,000</span></span><span class="tc-note">not debited yet</span></div></div></div>
+      <div class="timeline-entry te-final" data-show="2"><div class="ts-pill tp-final">12:02</div><div class="te-body">
+        <div class="te-event">Step 12: the reservation is settled<span class="te-who">mme</span></div>
+        <div class="te-changes"><span class="tc tc-green">pocket debited <span class="tc-arrow">£1,000</span></span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Where it branches ────────────────────────────────── -->
+<section class="slide slide-content">
+  <div class="slide-inner" style="max-width:1280px;">
+    <h2 class="slide-heading">Where it branches</h2>
+    <p class="lead">Forks this walkthrough doesn't follow (not traced further).</p>
+    <ul class="compact">
+      <li><b>Step 2, user is not EMI</b> (<code>validate_savings_product.py:44</code>): …</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ── Traced from ───────────────────────────────────────── -->
+<section class="slide slide-content">
+  <div class="slide-inner" style="max-width:1180px;">
+    <h2 class="slide-heading">Traced from</h2>
+    <p class="lead">Written on 2026-11-05.</p>
+    <pre class="md-table">
+| repository     | commit     | commit date | branch | uncommitted changes |
+|----------------|------------|-------------|--------|---------------------|
+| `services/app` | 7d31c8458a | 2026-11-05  | master | no                  |
+    </pre>
+  </div>
+</section>
